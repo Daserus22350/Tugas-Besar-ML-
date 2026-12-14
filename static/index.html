@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fruit Freshness Classifier</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">PROJECT MACHINE LEARNING</p>
+      <h1>Klasifikasi Kesegaran Buah</h1>
+      <p class="subtitle">Klasifikasi kondisi buah berdasarkan gambar menggunakan CNN MobileNetV2.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Unggah gambar buah</h2>
+      <p class="help">Pilih gambar buah berformat JPG, PNG, atau WEBP (maksimal 8 MB).</p>
+
+      <form id="uploadForm">
+        <label class="file-label" for="imageInput">Pilih gambar</label>
+        <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <div class="preview-wrap">
+          <img id="preview" alt="Pratinjau gambar buah" hidden>
+        </div>
+        <button id="submitButton" type="submit">Klasifikasikan gambar</button>
+      </form>
+
+      <p id="status" class="status" role="status"></p>
+      <section id="result" class="result" hidden aria-live="polite">
+        <h2>Hasil prediksi</h2>
+        <p class="result-label">Kelas terprediksi</p>
+        <p id="prediction" class="prediction"></p>
+        <p id="confidence" class="confidence"></p>
+        <h3>Probabilitas setiap kelas</h3>
+        <div id="probabilities"></div>
+        <p id="note" class="note"></p>
+      </section>
+    </section>
+    <footer>Hasil model adalah informasi pendukung pemeriksaan awal dan perlu diverifikasi secara langsung.</footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
