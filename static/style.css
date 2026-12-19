@@ -39,3 +39,23 @@ button:disabled { opacity: .6; cursor: wait; }
 .bar-fill { height: 100%; background: #70c1b3; }
 .note { font-size: 12px; color: #60717d; line-height: 1.5; margin-top: 18px; }
 footer { text-align: center; color: #60717d; font-size: 12px; line-height: 1.5; padding: 20px; }
+
+/* ===== Tab & mode kamera ===== */
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.tab {
+  flex: 1; background: #e6eef2; color: #16324f;
+}
+.tab.active { background: #247ba0; color: white; }
+.video-wrap {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  background: #16324f; border-radius: 12px; overflow: hidden; margin: 14px 0;
+}
+#video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  margin: 0; color: #dce6eb;
+}
+.btn-row { display: flex; gap: 10px; margin-bottom: 10px; }
+button.secondary { background: #70c1b3; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.live-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #60717d; margin-top: 6px; }
