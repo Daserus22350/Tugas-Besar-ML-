@@ -15,17 +15,49 @@
     </header>
 
     <section class="panel">
-      <h2>Unggah gambar buah</h2>
-      <p class="help">Pilih gambar buah berformat JPG, PNG, atau WEBP (maksimal 8 MB).</p>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabUpload" class="tab active" role="tab">Unggah gambar</button>
+        <button type="button" id="tabCamera" class="tab" role="tab">Kamera langsung</button>
+      </div>
 
-      <form id="uploadForm">
-        <label class="file-label" for="imageInput">Pilih gambar</label>
-        <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" required>
-        <div class="preview-wrap">
-          <img id="preview" alt="Pratinjau gambar buah" hidden>
+      <!-- MODE UNGGAH -->
+      <div id="uploadPanel">
+        <h2>Unggah gambar buah</h2>
+        <p class="help">Pilih gambar buah berformat JPG, PNG, atau WEBP (maksimal 8 MB).</p>
+
+        <form id="uploadForm">
+          <label class="file-label" for="imageInput">Pilih gambar</label>
+          <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" required>
+          <div class="preview-wrap">
+            <img id="preview" alt="Pratinjau gambar buah" hidden>
+          </div>
+          <button id="submitButton" type="submit">Klasifikasikan gambar</button>
+        </form>
+      </div>
+
+      <!-- MODE KAMERA -->
+      <div id="cameraPanel" hidden>
+        <h2>Deteksi dengan kamera</h2>
+        <p class="help">Arahkan kamera ke buah, lalu ambil foto atau aktifkan deteksi otomatis.</p>
+
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <p id="videoPlaceholder" class="video-placeholder">Kamera belum aktif</p>
         </div>
-        <button id="submitButton" type="submit">Klasifikasikan gambar</button>
-      </form>
+        <canvas id="canvas" hidden></canvas>
+
+        <div class="btn-row">
+          <button type="button" id="startCamera">Nyalakan kamera</button>
+          <button type="button" id="switchCamera" class="secondary" disabled>Ganti kamera</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="captureButton" disabled>Ambil foto &amp; klasifikasi</button>
+        </div>
+        <label class="live-toggle">
+          <input type="checkbox" id="liveToggle" disabled>
+          Deteksi otomatis (live, tiap ±1,5 detik)
+        </label>
+      </div>
 
       <p id="status" class="status" role="status"></p>
       <section id="result" class="result" hidden aria-live="polite">
